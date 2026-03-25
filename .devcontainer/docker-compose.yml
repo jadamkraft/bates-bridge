@@ -1,0 +1,42 @@
+# Dev container (app) + SQL Server 2025 sidecar for local development.
+# Unique project name avoids collisions with other repos that use .devcontainer/docker-compose.yml
+# (e.g. KraftMesh) — shared default name "devcontainer" can mix containers across projects.
+name: bates-bridge-dev
+
+# Optional: .devcontainer/.env — MSSQL_SA_PASSWORD, MSSQL_HOST_PORT (host bind for SQL; default 14333 avoids clashing with another local SQL on 1433).
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/dotnet:10.0
+    volumes:
+      - ..:/workspaces/bates-bridge
+    depends_on:
+      sql:
+        condition: service_started
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-DevContainerSql1!}
+      ConnectionStrings__DefaultConnection: "Server=sql,1433;Database=bates-bridge;User Id=sa;Password=${MSSQL_SA_PASSWORD:-DevContainerSql1!};TrustServerCertificate=True;"
+    command: sleep infinity
+    networks:
+      - default
+
+  sql:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-DevContainerSql1!}
+      MSSQL_PID: "Developer"
+    ports:
+      - "${MSSQL_HOST_PORT:-14333}:1433"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b -o /dev/null || exit 1',
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 60s
+    networks:
+      - default

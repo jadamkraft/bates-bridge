@@ -1,0 +1,8 @@
+# Bates-Bridge & KraftMesh Rules
+- **Environment:** Development is strictly inside a Docker Dev Container. Ensure all `dotnet` commands and file paths respect the container filesystem.
+- **Aspire Patterns:** Use .NET 10 Aspire. All new services must use `ServiceDefaults`.
+- **MCP Server Spec:** - Implement the Model Context Protocol (MCP) for the `LegacyBridge` service.
+    - Every tool response MUST include `source_metadata` (BatesNumber, PageNumber, BoundingBox).
+- **Networking:** Since we are in Docker, ensure `AppHost` uses `WithReference()` for service discovery. When using `ngrok` or `dev tunnels` later, map the MCP port specifically.
+- **Observability:** OTel traces are mandatory. Use the Aspire Dashboard to validate the "Internal Monologue" of the Agent.
+- **Style:** Write Senior-level, defensive code. Use primary constructors and C# 13 features where applicable.
