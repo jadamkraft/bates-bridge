@@ -3,6 +3,7 @@
     {
       "batesNumber": "BATES-00001",
       "internalAuditNotes": "Custody log verified; no gaps in intake window.",
+      "internalAuditStatus": "Verified",
       "externalMrn": "MRN-778899",
       "pageNumber": 1,
       "boundingBox": { "x": 0, "y": 42.5, "width": 612, "height": 72 }
@@ -10,6 +11,7 @@
     {
       "batesNumber": "BATES-00002",
       "internalAuditNotes": "Redacted PHI per policy; MRN retained for cross-reference.",
+      "internalAuditStatus": "Redacted",
       "externalMrn": "MRN-445566",
       "pageNumber": 2,
       "boundingBox": { "x": 36, "y": 120, "width": 520, "height": 48 }
@@ -17,9 +19,18 @@
     {
       "batesNumber": "BATES-00003",
       "internalAuditNotes": "OCR confidence low; manual review scheduled.",
+      "internalAuditStatus": "ReviewPending",
       "externalMrn": "MRN-990011",
       "pageNumber": 5,
       "boundingBox": { "x": 12, "y": 300, "width": 400, "height": 90 }
+    },
+    {
+      "batesNumber": "BT-9904",
+      "internalAuditNotes": "Name normalization discrepancy identified during intake.",
+      "internalAuditStatus": "Flagged",
+      "externalMrn": "12345",
+      "pageNumber": 9,
+      "boundingBox": { "x": 24, "y": 88, "width": 560, "height": 64 }
     }
   ]
 }

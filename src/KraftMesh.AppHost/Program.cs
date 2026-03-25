@@ -9,8 +9,17 @@ var api = builder.AddProject<Projects.KraftMesh_Api>("api")
     .WithHttpHealthCheck("/health")
     .WithReference(db);
 
-builder.AddProject<Projects.LegacyBridge>("legacybridge")
+var legacyBridge = builder.AddProject<Projects.LegacyBridge>("legacybridge")
     .WithHttpHealthCheck("/health");
+
+var legacyBridgePublic = builder.AddDevTunnel("legacybridge-public")
+    .WithReference(legacyBridge)
+    .WithAnonymousAccess();
+
+builder.AddProject<Projects.KraftMesh_AgentOrchestrator>("agentorchestrator")
+    .WithReference(legacyBridge)
+    .WithEnvironment("FoundryAgent__McpServerUrl", legacyBridgePublic.GetEndpoint("https"))
+    .WaitFor(legacyBridge);
 
 builder.AddProject<Projects.KraftMesh_Client>("client")
     .WithExternalHttpEndpoints()

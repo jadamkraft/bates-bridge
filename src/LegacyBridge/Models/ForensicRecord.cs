@@ -16,6 +16,9 @@ public sealed class ForensicRecord
     [JsonPropertyName("internalAuditNotes")]
     public string InternalAuditNotes { get; set; } = string.Empty;
 
+    [JsonPropertyName("internalAuditStatus")]
+    public string InternalAuditStatus { get; set; } = string.Empty;
+
     [JsonPropertyName("externalMrn")]
     public string ExternalMrn { get; set; } = string.Empty;
 

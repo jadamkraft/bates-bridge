@@ -9,26 +9,30 @@ using ModelContextProtocol.Server;
 namespace LegacyBridge.Tools;
 
 [McpServerToolType]
-public sealed class ForensicMcpTools(IForensicRecordStore store)
+public sealed class ForensicMcpTools(IForensicRecordStore store, IFhirLookupService fhirLookupService)
 {
     [McpServerTool(Name = "get_forensic_record", Title = "Get forensic record")]
-    [Description("Returns a legacy forensic metadata row (Bates, audit notes, external MRN) with source_metadata for provenance.")]
-    public Task<string> GetForensicRecordAsync(
+    [Description("Returns forensic metadata merged with FHIR patient demographics and required source_metadata for provenance.")]
+    public async Task<string> GetForensicRecordAsync(
         [Description("Bates number to look up (e.g. BATES-00001)")] string batesNumber,
         CancellationToken cancellationToken)
     {
-        _ = cancellationToken;
         if (string.IsNullOrWhiteSpace(batesNumber))
             throw new McpProtocolException("batesNumber is required.", McpErrorCode.InvalidParams);
 
         if (!store.TryGetByBatesNumber(batesNumber, out var row) || row is null)
             throw new McpProtocolException($"No forensic record for Bates number '{batesNumber.Trim()}'.", McpErrorCode.InvalidParams);
 
+        var clinicalLookup = await fhirLookupService.LookupByMrnAsync(row.ExternalMrn, cancellationToken);
+
         var payload = new ForensicToolPayload
         {
             BatesNumber = row.BatesNumber,
             InternalAuditNotes = row.InternalAuditNotes,
+            InternalAuditStatus = row.InternalAuditStatus,
             ExternalMrn = row.ExternalMrn,
+            ClinicalDataStatus = clinicalLookup.Status,
+            ClinicalData = clinicalLookup.ClinicalData,
             SourceMetadata = new SourceMetadataPayload
             {
                 BatesNumber = row.BatesNumber,
@@ -44,6 +48,6 @@ public sealed class ForensicMcpTools(IForensicRecordStore store)
         };
 
         var json = JsonSerializer.Serialize(payload, LegacyBridgeJsonContext.Default.ForensicToolPayload);
-        return Task.FromResult(json);
+        return json;
     }
 }

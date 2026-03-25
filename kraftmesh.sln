@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KraftMesh.Infrastructure", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LegacyBridge", "src\LegacyBridge\LegacyBridge.csproj", "{ED8FA901-1930-44E2-B019-0549D8E05D74}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KraftMesh.AgentOrchestrator", "src\KraftMesh.AgentOrchestrator\KraftMesh.AgentOrchestrator.csproj", "{0FCAE500-4723-412B-B6BE-6A57BA54F172}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -73,6 +75,18 @@ Global
 		{ED8FA901-1930-44E2-B019-0549D8E05D74}.Release|x64.Build.0 = Release|Any CPU
 		{ED8FA901-1930-44E2-B019-0549D8E05D74}.Release|x86.ActiveCfg = Release|Any CPU
 		{ED8FA901-1930-44E2-B019-0549D8E05D74}.Release|x86.Build.0 = Release|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Debug|x64.Build.0 = Debug|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Debug|x86.Build.0 = Debug|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Release|x64.ActiveCfg = Release|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Release|x64.Build.0 = Release|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Release|x86.ActiveCfg = Release|Any CPU
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -80,5 +94,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{C5870664-F3F1-4F77-8710-1BF6A076B716} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{ED8FA901-1930-44E2-B019-0549D8E05D74} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{0FCAE500-4723-412B-B6BE-6A57BA54F172} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

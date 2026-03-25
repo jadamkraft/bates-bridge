@@ -13,11 +13,32 @@ public sealed class ForensicToolPayload
     [JsonPropertyName("internalAuditNotes")]
     public string InternalAuditNotes { get; set; } = string.Empty;
 
+    [JsonPropertyName("internalAuditStatus")]
+    public string InternalAuditStatus { get; set; } = string.Empty;
+
     [JsonPropertyName("externalMrn")]
     public string ExternalMrn { get; set; } = string.Empty;
 
+    [JsonPropertyName("clinical_data_status")]
+    public string ClinicalDataStatus { get; set; } = "unavailable";
+
+    [JsonPropertyName("clinicalData")]
+    public ClinicalDataPayload? ClinicalData { get; set; }
+
     [JsonPropertyName("source_metadata")]
     public SourceMetadataPayload SourceMetadata { get; set; } = new();
+}
+
+public sealed class ClinicalDataPayload
+{
+    [JsonPropertyName("name")]
+    public string Name { get; set; } = string.Empty;
+
+    [JsonPropertyName("gender")]
+    public string? Gender { get; set; }
+
+    [JsonPropertyName("birthDate")]
+    public string? BirthDate { get; set; }
 }
 
 public sealed class SourceMetadataPayload

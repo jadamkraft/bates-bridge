@@ -7,10 +7,12 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="13.1.0" />
+    <PackageReference Include="Aspire.Hosting.DevTunnels" Version="13.2.0" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.1.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\KraftMesh.Api\KraftMesh.Api.csproj" />
+    <ProjectReference Include="..\KraftMesh.AgentOrchestrator\KraftMesh.AgentOrchestrator.csproj" />
     <ProjectReference Include="..\KraftMesh.Client\KraftMesh.Client.csproj" />
     <ProjectReference Include="..\LegacyBridge\LegacyBridge.csproj" />
   </ItemGroup>
