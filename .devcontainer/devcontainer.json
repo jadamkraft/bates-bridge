@@ -4,6 +4,12 @@
   "service": "app",
   "remoteUser": "vscode",
   "workspaceFolder": "/workspaces/bates-bridge",
+  "mounts": [
+    "source=${localEnv:USERPROFILE}/.azure,target=/home/vscode/.azure,type=bind"
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
 
   "forwardPorts": [17000, 17001],
   "portsAttributes": {
